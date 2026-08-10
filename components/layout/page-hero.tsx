@@ -10,16 +10,41 @@ export function PageHero({
   description,
   children,
   className,
+  videoSrc,
+  videoOpacity = 20,
+  posterSrc,
 }: {
   eyebrow?: string;
   title: React.ReactNode;
   description?: string;
   children?: React.ReactNode;
   className?: string;
+  /** Path to a background video (e.g. '/videos/founder-banner.mp4') */
+  videoSrc?: string;
+  /** Opacity of the video overlay, 0-100. Defaults to 20 (light). */
+  videoOpacity?: number;
+  /** Optional poster image shown before the video loads */
+  posterSrc?: string;
 }) {
   return (
     <section className={cn('relative pt-36 pb-20 lg:pt-44 lg:pb-28 overflow-hidden', className)}>
       <AnimatedBackground />
+
+      {videoSrc && (
+        <video
+          key={videoSrc}
+          autoPlay
+          muted
+          loop
+          playsInline
+          poster={posterSrc}
+          className="absolute inset-0 h-full w-full object-cover pointer-events-none"
+          style={{ opacity: videoOpacity / 100 }}
+        >
+          <source src={videoSrc} type="video/mp4" />
+        </video>
+      )}
+
       <div className="container mx-auto px-4 relative">
         <div className="max-w-3xl mx-auto text-center">
           {eyebrow && (

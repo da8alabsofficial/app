@@ -10,6 +10,14 @@ export const metadata: Metadata = {
   description: 'Meet Muhammad Rafay Shaikh, Founder & CEO of DA8A Labs. Data Scientist, AI & Business Intelligence Specialist, Corporate Trainer, University Educator, IEEE Leader, and Technology Strategist.',
 };
 
+<PageHero
+  eyebrow="The Founder"
+  title={<>Muhammad Rafay <span className="gradient-text">Shaikh</span></>}
+  description="Founder & CEO, DA8A Labs. ..."
+  videoSrc="/videos/founder-banner.mp4"
+  videoOpacity={20}
+>
+
 const expertise = [
   { label: 'Artificial Intelligence', icon: Brain },
   { label: 'Machine Learning', icon: Cpu },
